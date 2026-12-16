@@ -1,0 +1,65 @@
+/* Pagination — page navigation bar. Token-driven; the active page shows a
+   colored underline. Compose with the table footer (total count, page-size,
+   go-to-page). Requires dist/variables.css. */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--pagination-bar-bg);
+  padding: var(--space-inset-sm, 8px) var(--space-inset-md, 16px);
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm, 14px);
+}
+
+.pagination__item {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  line-height: 1;
+  color: var(--pagination-item-color);
+  padding: var(--pagination-item-padding-y) var(--pagination-item-padding-x);
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.pagination__item:hover { color: var(--pagination-item-active-color); }
+.pagination__item[aria-current="page"] {
+  color: var(--pagination-item-active-color);
+  border-bottom-color: var(--pagination-item-indicator);
+}
+.pagination__item:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.pagination__item:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* icon controls — jump-to-first/last (double chevron) and prev/next step
+   (single chevron). Disabled (at the first/last page) shows a lighter gray
+   rather than a faded icon, driven by a token. */
+.pagination__jump,
+.pagination__step { display: inline-flex; align-items: center; justify-content: center; }
+.pagination__jump svg { width: 11px; height: 10px; display: block; }
+.pagination__step svg { width: 6px; height: 10px; display: block; }
+.pagination__jump--first svg,
+.pagination__step--prev svg { transform: scaleX(-1); }
+.pagination__jump:disabled,
+.pagination__step:disabled {
+  opacity: 1;
+  color: var(--pagination-item-disabled);
+  cursor: not-allowed;
+}
+.pagination__jump:disabled:hover,
+.pagination__step:disabled:hover { color: var(--pagination-item-disabled); }
+
+/* Group each icon pair: trim only the facing edges so first↔prev and
+   next↔last sit 16px apart (7 + 2px bar gap + 7), while the outer padding and
+   the spacing to the numbers are unchanged. */
+.pagination__jump--first { padding-right: 7px; }
+.pagination__step--prev  { padding-left: 7px; }
+.pagination__step--next  { padding-right: 7px; }
+.pagination__jump--last  { padding-left: 7px; }
+
+.pagination__ellipsis {
+  padding: var(--pagination-item-padding-y) var(--pagination-item-padding-x);
+  color: var(--pagination-item-color);
+  user-select: none;
+}

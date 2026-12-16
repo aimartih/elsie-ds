@@ -1,0 +1,73 @@
+{
+  "color": {
+    "text": {
+      "default":    { "$value": "{color.gray.800}" },
+      "muted":      { "$value": "{color.gray.600}" },
+      "subtle":     { "$value": "{color.gray.500}" },
+      "inverse":    { "$value": "{color.gray.0}" },
+      "link":       { "$value": "{color.blue.600}" },
+      "danger":     { "$value": "{color.red.600}" },
+      "success":    { "$value": "{color.green.600}" }
+    },
+    "background": {
+      "canvas":     { "$value": "{color.gray.50}" },
+      "surface":    { "$value": "{color.gray.0}" },
+      "subtle":     { "$value": "{color.gray.100}" },
+      "inverse":    { "$value": "{color.gray.900}" }
+    },
+    "border": {
+      "default":    { "$value": "{color.gray.200}" },
+      "strong":     { "$value": "{color.gray.400}" },
+      "focus":      { "$value": "{color.blue.600}" },
+      "danger":     { "$value": "{color.red.600}" }
+    },
+    "action": {
+      "primary": {
+        "bg":        { "$value": "{color.blue.500}" },
+        "bg-hover":  { "$value": "{color.blue.600}" },
+        "text":      { "$value": "{color.gray.0}" }
+      },
+      "secondary": {
+        "bg":        { "$value": "{color.gray.0}" },
+        "border":    { "$value": "{color.blue.500}" },
+        "text":      { "$value": "{color.blue.500}" }
+      },
+      "danger": {
+        "bg":        { "$value": "{color.red.600}" },
+        "bg-hover":  { "$value": "{color.red.700}" },
+        "text":      { "$value": "{color.gray.0}" }
+      }
+    },
+    "feedback": {
+      "success-bg": { "$value": "{color.green.100}" },
+      "success-fg": { "$value": "{color.text.default}" },
+      "error-bg":   { "$value": "{color.red.100}" },
+      "error-fg":   { "$value": "{color.text.default}" },
+      "warning-bg": { "$value": "{color.yellow.100}" },
+      "warning-fg": { "$value": "{color.text.default}" },
+      "info-bg":    { "$value": "{color.blue.100}" },
+      "info-fg":    { "$value": "{color.blue.700}" }
+    },
+    "chip": {
+      "violet": { "$value": "{color.violet.100}" },
+      "green":  { "$value": "{color.green.100}" },
+      "red":    { "$value": "{color.red.100}" },
+      "blue":   { "$value": "{color.blue.100}" },
+      "yellow": { "$value": "{color.yellow.100}" }
+    }
+  },
+  "space": {
+    "inset-sm": { "$value": "{space.2}" },
+    "inset-md": { "$value": "{space.4}" },
+    "inset-lg": { "$value": "{space.6}" },
+    "stack-sm": { "$value": "{space.2}" },
+    "stack-md": { "$value": "{space.4}" }
+  },
+  "radius": {
+    "control": { "$value": "{radius.md}" },
+    "surface": { "$value": "{radius.lg}" }
+  },
+  "motion": {
+    "fast": { "$value": "{duration.fast}" }
+  }
+}

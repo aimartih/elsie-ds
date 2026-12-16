@@ -1,0 +1,66 @@
+/* Button — token-driven styles shared by the React component and the gallery.
+   Every value is a design token. State classes (.is-hover/.is-focus/.is-active/
+   .is-disabled/.is-loading) mirror the real pseudo-states so the gallery can
+   show every state at once and visual-regression can pin them. Requires the
+   token stylesheet (dist/variables.css) to be present on the page. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inset-sm, 8px);
+
+  font-family: var(--font-family-sans);
+  font-weight: var(--button-label-font-weight, 500);
+  letter-spacing: var(--button-label-letter-spacing, 0.01em);
+  line-height: var(--button-label-line-height, 1.2);
+  text-transform: uppercase;
+
+  /* size: md is the default; .btn--sm / .btn--lg override */
+  font-size: var(--button-size-md-font-size, 14px);
+  padding: var(--button-size-md-padding-y, 8px) var(--button-size-md-padding-x, 24px);
+
+  border: 2px solid transparent;
+  border-radius: var(--button-radius, 8px);
+  cursor: pointer;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+/* ---- sizes ---- */
+.btn--sm { font-size: var(--button-size-sm-font-size); padding: var(--button-size-sm-padding-y) var(--button-size-sm-padding-x); border-radius: var(--radius-sm); }
+.btn--md { font-size: var(--button-size-md-font-size); padding: var(--button-size-md-padding-y) var(--button-size-md-padding-x); }
+.btn--lg { font-size: var(--button-size-lg-font-size); padding: var(--button-size-lg-padding-y) var(--button-size-lg-padding-x); }
+
+/* ---- variants (--btn-fg drives both label and the loading spinner) ---- */
+.btn--primary   { --btn-fg: var(--color-action-primary-text); background: var(--color-action-primary-bg); color: var(--btn-fg); }
+.btn--secondary { --btn-fg: var(--color-action-secondary-text); background: var(--color-action-secondary-bg); color: var(--btn-fg); border-color: var(--color-action-secondary-border); }
+.btn--danger    { --btn-fg: var(--color-action-danger-text); background: var(--color-action-danger-bg); color: var(--btn-fg); }
+
+/* ---- hover ---- */
+.btn--primary:hover,   .btn--primary.is-hover   { background: var(--color-action-primary-bg-hover); }
+.btn--danger:hover,    .btn--danger.is-hover    { background: var(--color-action-danger-bg-hover); }
+.btn--secondary:hover, .btn--secondary.is-hover { background: var(--color-background-subtle); }
+
+/* ---- focus (visible ring only, keyboard) ---- */
+.btn:focus-visible, .btn.is-focus { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+/* ---- active ---- */
+.btn:active, .btn.is-active { transform: translateY(1px); }
+
+/* ---- disabled ---- */
+.btn:disabled, .btn.is-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* ---- loading (label hidden, spinner in --btn-fg, width preserved) ---- */
+.btn.is-loading { color: transparent; pointer-events: none; position: relative; }
+.btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 1em; height: 1em;
+  border: 2px solid var(--btn-fg);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .btn.is-loading::after { animation-duration: 1.6s; } }

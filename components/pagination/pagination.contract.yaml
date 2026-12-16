@@ -1,0 +1,56 @@
+name: Pagination
+status: stable
+owner: TBD
+since: 0.1.0
+purpose: Move through pages of a large result set one page at a time.
+
+use_when:
+  - A list/table is split into pages and the user needs to move between them
+do_not_use_when:
+  - Content loads continuously (use infinite scroll / "load more")
+  - There are only a handful of items (show them all)
+
+anatomy: [previous control, page-number items, ellipsis (gaps), next control]
+# Total-count text, page-size selector and go-to-page input are the TABLE FOOTER
+# composition around Pagination — not part of this component. Page size uses the
+# Select component (not yet built); go-to uses Input + Button.
+
+api:
+  props:
+    - page: number            # 1-based current page
+    - pageCount: number
+    - onPageChange: (page) => void
+    - siblingCount: number    # pages shown either side of current (default 2)
+  props_forbidden:
+    - style / inline color    # from pagination.* tokens
+
+states_required: [item default, item hover, item active (current), prev/next disabled at ends]
+
+tokens_allowed:
+  - pagination.bar-bg
+  - pagination.item-color
+  - pagination.item-active-color
+  - pagination.item-indicator
+  - pagination.item-padding-y
+  - pagination.item-padding-x
+  - color.border.focus
+  - space.inset-sm
+  - space.inset-md
+
+accessibility:
+  nav: wrap in <nav aria-label="Pagination">
+  current: the active page item sets aria-current="page"
+  controls: prev/next have accessible names ("Previous page" / "Next page"); disabled at the ends
+  names: each page item names its page ("Page 3"); ellipsis is decorative (aria-hidden)
+  target: pad items to >=24x24 CSS px (WCAG 2.2 2.5.8)
+
+content:
+  ellipsis: collapse long runs of pages to keep the bar scannable
+
+composition:
+  pairs_with: [table footer — total count, page-size Select, go-to Input + Button]
+
+figma: TBD
+code: components/pagination/Pagination.tsx
+stories_required: [short (<=7 pages, no ellipsis), long (ellipsis both ends), first page, last page]
+last_reviewed: 2026-12-14

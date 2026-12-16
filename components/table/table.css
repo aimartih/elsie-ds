@@ -1,0 +1,56 @@
+/* Table — token-driven data grid. Fills its container; size comes from content,
+   never fixed px. Selection column uses the Checkbox component. Status cell fills
+   the column (FAIL = error tint, PASS = plain text). Requires dist/variables.css. */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-sm, 14px);
+  color: var(--color-text-default);
+}
+
+.table thead th {
+  background: var(--table-header-bg);
+  color: var(--table-header-text);
+  text-align: left;
+  font-weight: var(--font-weight-medium, 500);
+  padding: var(--table-header-padding-y) var(--table-header-padding-x);
+  border-bottom: 1px solid var(--table-row-border);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+/* Center header content (checkbox + text) symmetrically, independent of text
+   metrics. Applied to every header cell so all columns stay consistent. */
+.table thead th > .th-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inset-sm, 8px);
+  min-height: var(--checkbox-size, 20px);
+  line-height: 1;
+}
+.table thead th.table__col--num > .th-inner { justify-content: flex-end; }
+
+.table tbody td {
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover { background: var(--table-row-hover-bg); }
+
+/* narrow, non-wrapping selection column */
+.table__col--select { width: 1px; white-space: nowrap; }
+
+/* numeric columns */
+.table__col--num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* status cell: the block fills the cell, so FAIL reads as a band across the column */
+.table td.table__col--status { padding: 0; }
+.table__status {
+  display: block;
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  font-weight: var(--font-weight-medium, 500);
+}
+.table__status--fail { background: var(--color-feedback-error-bg); color: var(--color-feedback-error-fg); }
+.table__status--caution { background: var(--color-feedback-warning-bg); color: var(--color-feedback-warning-fg); }
+.table__status--pass { color: var(--color-text-default); }

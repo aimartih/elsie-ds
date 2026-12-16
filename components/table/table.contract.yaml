@@ -1,0 +1,66 @@
+name: Table
+status: stable
+owner: TBD
+since: 0.1.0
+purpose: Present a set of records in rows and columns, optionally selectable.
+
+use_when:
+  - Scanning/comparing records across shared attributes (samples, files, results)
+  - Selecting one or more rows to act on them
+do_not_use_when:
+  - Laying out non-tabular content (use layout primitives)
+  - Two or three key/value pairs (use a description list)
+
+anatomy: [header row, body rows, cells (text / numeric / status / select), row hover]
+# Toolbar (filter, select-all tabs) and Pagination are SEPARATE sibling components
+# that compose around Table — not part of it.
+
+api:
+  columns:
+    - key: string
+    - header: node
+    - align: [start, end]        # end = numeric, right-aligned
+    - render: (row) => node       # custom cell (e.g. status)
+  props:
+    - data: row[]
+    - getRowId: (row) => string
+    - selectable: boolean
+    - selectedIds: string[]
+    - onToggleRow / onToggleAll
+    - selectionVariant: [default, danger]   # danger when selecting = destructive (Remove)
+  props_forbidden:
+    - fixed width/height, absolute positioning   # table is fluid; sizes to content
+
+states_required: [row default, row hover, row selected (via checkbox), empty]
+
+tokens_allowed:
+  - table.header-bg
+  - table.header-text
+  - table.row-border
+  - table.row-hover-bg
+  - table.cell-padding-y
+  - table.cell-padding-x
+  - color.feedback.error-*      # status: fail
+  - color.text.default          # status: pass / body text
+  - font.size.sm
+  - font.weight.medium
+
+accessibility:
+  semantics: real <table> / <thead> / <tbody> / <th scope="col"> — not divs
+  selection: each row checkbox has an accessible name tied to the row (e.g. "Select Sample 001")
+  select_all: header checkbox labeled "Select all"; indeterminate when partial
+  status: the FAIL tint is not the only signal — the text "FAIL" carries the meaning (never color alone)
+  sorting: if a column sorts, set aria-sort on its th and make the header a button
+
+content:
+  status_cell: show the word; tint only emphasizes the exception (FAIL), neutral stays plain
+  selected_pattern: selection is conveyed by the (danger) checkbox; rows are not tinted in the QC pattern
+
+composition:
+  pairs_with: [TableToolbar (filter, select-all-on-page / all), Pagination (page size, go)]
+  density: one padding scale now; a compact density can be added via a token mode later
+
+figma: TBD
+code: components/table/Table.tsx
+stories_required: [header + mixed FAIL/PASS rows, selected (danger) rows, hover, empty]
+last_reviewed: 2026-12-14

@@ -1,0 +1,65 @@
+name: Button
+status: stable
+owner: TBD                      # name the owner before this is relied on
+since: 0.1.0
+purpose: Commit the user to an action — submit, confirm, trigger, or cancel.
+
+use_when:
+  - Committing a primary action (submit a form, run an analysis)
+  - Confirming or cancelling in a dialog
+do_not_use_when:
+  - Navigating to another page or view (use Link)
+  - Toggling a setting on/off (use Switch)
+  - Selecting one of several options (use SegmentedControl / Radio)
+
+anatomy: [container, label, leading-icon?, trailing-icon?, spinner (loading only)]
+
+api:
+  variant: [primary, secondary, danger]     # closed set
+  size:    [sm, md, lg]                       # md is default
+  props:
+    - loading: boolean   # shows spinner, hides label, blocks interaction
+    - disabled: boolean  # dims, blocks interaction, removed from tab order by the browser
+    - type: [button, submit, reset]
+  props_forbidden:
+    - style / inline color            # color comes from variant tokens only
+    - custom className that recolors   # extend via a new variant + the owner
+
+states_required: [default, hover, focus-visible, active, disabled, loading]
+
+tokens_allowed:
+  # colors (semantic action tier)
+  - color.action.primary.*
+  - color.action.secondary.*
+  - color.action.danger.*
+  - color.background.subtle        # secondary hover
+  - color.border.focus             # focus ring
+  # shape & type (button component tier)
+  - button.radius
+  - button.label.*
+  - button.size.*
+  - space.inset-sm                 # icon/label gap
+
+accessibility:
+  role: button
+  keyboard: [Enter and Space activate, Tab moves focus]
+  name: visible label required; icon-only buttons require aria-label
+  focus: visible 2px ring at color.border.focus, 3:1 contrast, 2px offset, never removed
+  min_target: 24x24 CSS px (WCAG 2.2 2.5.8) — md and lg pass; verify sm in context
+  loading: set aria-busy="true"; keep an accessible name so SR users hear state
+  disabled: prefer the disabled attribute; avoid disabled-only error messaging
+
+content:
+  label: verb-first, Title or sentence case in source; rendered UPPERCASE via text-transform
+  casing: do not hardcode capitals in the string — the component uppercases
+  length: ~1-3 words; survives 40% text expansion and RTL
+  i18n: label is a child/prop, never baked into CSS
+
+composition:
+  max_primary_per_view: 1          # one primary action per screen/region
+  allowed_parents: any
+
+figma: TBD                          # link the Figma component once consolidated
+code: components/button/Button.tsx
+stories_required: [every variant x every size, plus each required state]
+last_reviewed: 2026-12-14

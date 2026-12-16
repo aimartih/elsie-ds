@@ -1,0 +1,60 @@
+/* TableToolbar — sits above a Table. A filter disclosure (icon button that
+   reveals a search input) plus an optional select-all action. Token-driven;
+   requires dist/variables.css. */
+
+.tbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--color-background-subtle);
+  border-bottom: 1px solid var(--table-row-border);
+}
+
+/* filter disclosure trigger */
+.tbar__filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px; height: 28px;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.tbar__filter:hover,
+.tbar__filter[aria-expanded="true"] { background: var(--color-background-canvas); color: var(--color-text-default); }
+.tbar__filter:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+/* revealed filter input */
+.tbar__input {
+  flex: 1;
+  max-width: 280px;
+  font: inherit;
+  font-size: var(--font-size-sm, 14px);
+  padding: 6px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-background-surface);
+  color: var(--color-text-default);
+}
+.tbar__input:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 1px; }
+.tbar__input[hidden] { display: none; }
+
+/* select-all action(s), pushed to the end */
+.tbar__scopes { display: flex; gap: 20px; margin-left: auto; }
+.tbar__scope {
+  appearance: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  font-size: var(--font-size-sm, 14px);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-action-primary-bg);
+  padding: 4px 2px;
+  cursor: pointer;
+}
+.tbar__scope[aria-pressed="true"] { border-bottom-color: var(--color-action-primary-bg); }
+.tbar__scope:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }

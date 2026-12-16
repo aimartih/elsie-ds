@@ -1,0 +1,57 @@
+name: Checkbox
+status: stable
+owner: TBD
+since: 0.1.0
+purpose: Toggle a single boolean, or select a row/item in a set.
+
+use_when:
+  - A standalone on/off choice (opt-in, agree)
+  - Selecting rows/items in a list or table
+do_not_use_when:
+  - Choosing one of several mutually exclusive options (use Radio)
+  - Switching a setting that applies immediately (use Switch)
+
+anatomy: [native input (hidden, accessible), styled box, checkmark, label?]
+
+api:
+  variant: [default, danger]     # danger = destructive selection (e.g. "Remove")
+  props:
+    - checked / defaultChecked: boolean
+    - indeterminate: boolean      # for a partial select-all (set via ref)
+    - disabled: boolean
+    - label: node                 # optional visible label
+  props_forbidden:
+    - style / inline color        # color comes from checkbox.* tokens
+
+states_required: [unchecked, checked, focus-visible, disabled, indeterminate]
+
+tokens_allowed:
+  - checkbox.size
+  - checkbox.radius
+  - checkbox.border
+  - checkbox.checked-bg
+  - checkbox.checked-mark
+  - checkbox.danger-bg
+  - color.background.surface
+  - color.border.focus
+  - space.inset-sm        # gap to label
+
+accessibility:
+  role: checkbox (native input)
+  keyboard: [Space toggles, Tab moves focus]
+  name: wrap with a label OR pass aria-label; the styled box is aria-hidden
+  focus: visible 2px ring at color.border.focus, never removed
+  min_target: pad the hit area to >=24x24 CSS px (WCAG 2.2 2.5.8) — the 20px box plus label/padding
+  indeterminate: reflect in the input's indeterminate property and aria-checked="mixed"
+
+content:
+  label: states what gets toggled, not "check this"; sentence case
+
+composition:
+  danger_use: pair with a destructive action column/flow; don't use danger for neutral selection
+  select_all: header checkbox drives indeterminate when some-but-not-all rows are selected
+
+figma: TBD
+code: components/checkbox/Checkbox.tsx
+stories_required: [default & danger x unchecked/checked/disabled, plus indeterminate]
+last_reviewed: 2026-12-14

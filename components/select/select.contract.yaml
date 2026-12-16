@@ -1,0 +1,56 @@
+name: Select
+status: stable
+owner: TBD
+since: 0.1.0
+purpose: Choose one value from a short, known list.
+
+use_when:
+  - Picking a single option from a defined set (page size, a category, a region)
+do_not_use_when:
+  - Free text entry (use Input)
+  - Many/searchable options (use a combobox/autocomplete)
+  - 2-4 visible options where seeing them all helps (use Radio/SegmentedControl)
+  - Multi-select (use a checklist)
+
+anatomy: [label?, trigger (caret + current value), listbox popup, options]
+
+api:
+  props:
+    - "options: { value, label }[]"
+    - value / onChange
+    - label: node                 # visible field label
+    - placeholder: string         # shown when nothing is selected ("Select Item")
+  props_forbidden:
+    - style / inline color        # from select.* tokens
+
+states_required: [closed, open, option hover/active, option selected, trigger focus]
+
+tokens_allowed:
+  - select.menu-bg
+  - select.option-hover-bg
+  - select.option-text
+  - select.radius
+  - select.option-padding-y / select.option-padding-x
+  - color.text.default
+  - color.border.focus
+  - font.size.md / font.weight.bold / font.weight.regular / font.weight.medium
+  # NOTE: menu elevation (box-shadow) is not yet a token — add an elevation scale.
+
+accessibility:
+  trigger: a button with aria-haspopup="listbox", aria-expanded, aria-controls, and an accessible name (label or aria-label)
+  listbox: role="listbox"; each option role="option" with aria-selected on the chosen one
+  keyboard: [Enter/Space/ArrowDown open; ArrowUp/Down move; Home/End jump; Enter/Space select; Escape close]
+  focus: visible ring on the trigger; close on outside click and on Escape
+  active_option: track a highlighted option (data-active / aria-activedescendant) distinct from the selected one
+
+content:
+  placeholder: name the choice ("Select item", "Page size")
+  option_labels: short, parallel
+
+composition:
+  pairs_with: [Pagination (page-size), forms, table filters]
+
+figma: TBD
+code: components/select/Select.tsx
+stories_required: [closed, open with hover, selected value, with/without label]
+last_reviewed: 2026-12-15

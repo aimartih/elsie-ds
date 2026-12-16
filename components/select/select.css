@@ -1,0 +1,63 @@
+/* Select — a custom dropdown (button trigger + listbox popup). Token-driven;
+   requires dist/variables.css. The menu elevation comes from the elevation
+   scale (select.menu-shadow -> elevation.md). */
+
+.select {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-md, 16px);
+  color: var(--color-text-default);
+}
+.select__label { color: var(--color-text-default); }
+
+.select__control { position: relative; }
+
+.select__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  appearance: none;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: var(--font-weight-bold, 700);
+  color: var(--color-text-default);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+}
+.select__trigger:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+.select__caret {
+  width: 12px; height: 12px;
+  flex: 0 0 auto;
+  color: var(--color-text-default);
+  transition: transform 120ms ease;
+}
+.select__trigger[aria-expanded="true"] .select__caret { transform: rotate(180deg); }
+
+.select__menu {
+  position: absolute;
+  top: 100%; left: 0;
+  margin: 6px 0 0;
+  padding: 6px 0;
+  list-style: none;
+  min-width: 220px;
+  background: var(--select-menu-bg);
+  border-radius: var(--select-radius);
+  box-shadow: var(--select-menu-shadow);
+  z-index: 10;
+}
+.select__menu[hidden] { display: none; }
+
+.select__option {
+  padding: var(--select-option-padding-y) var(--select-option-padding-x);
+  color: var(--select-option-text);
+  font-weight: var(--font-weight-regular, 400);
+  cursor: pointer;
+}
+.select__option:hover,
+.select__option[data-active="true"] { background: var(--select-option-hover-bg); }
+.select__option[aria-selected="true"] { font-weight: var(--font-weight-medium, 500); }

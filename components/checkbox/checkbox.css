@@ -1,0 +1,73 @@
+/* Checkbox — token-driven. The native input is visually hidden but kept in the
+   DOM (focusable, accessible); the styled box is a sibling driven by :checked /
+   :focus-visible / :disabled. Danger variant for destructive selection (e.g. a
+   "Remove" column). Requires dist/variables.css on the page. */
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-inset-sm, 8px);
+  cursor: pointer;
+}
+.checkbox__input {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0; margin: 0;
+}
+.checkbox__box {
+  width: var(--checkbox-size, 20px);
+  height: var(--checkbox-size, 20px);
+  flex: 0 0 auto;
+  border: 2px solid var(--checkbox-border);
+  border-radius: var(--checkbox-radius, 4px);
+  background: var(--color-background-surface);
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.checkbox__box svg {
+  width: 90%; height: 90%;
+  fill: none;
+  stroke: var(--checkbox-checked-mark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+/* checked */
+.checkbox__input:checked ~ .checkbox__box { background: var(--checkbox-checked-bg); border-color: var(--checkbox-checked-bg); }
+.checkbox__input:checked ~ .checkbox__box svg { opacity: 1; }
+
+/* danger variant */
+.checkbox--danger .checkbox__input:checked ~ .checkbox__box { background: var(--checkbox-danger-bg); border-color: var(--checkbox-danger-bg); }
+
+/* indeterminate — partial select-all; shows a dash, not a check.
+   :indeterminate is set via JS (Checkbox.tsx); .is-indeterminate is the static form. */
+.checkbox__input:indeterminate ~ .checkbox__box,
+.checkbox.is-indeterminate .checkbox__box { background: var(--checkbox-checked-bg); border-color: var(--checkbox-checked-bg); }
+.checkbox--danger .checkbox__input:indeterminate ~ .checkbox__box,
+.checkbox--danger.is-indeterminate .checkbox__box { background: var(--checkbox-danger-bg); border-color: var(--checkbox-danger-bg); }
+.checkbox__input:indeterminate ~ .checkbox__box svg,
+.checkbox.is-indeterminate .checkbox__box svg { opacity: 0; }
+.checkbox__input:indeterminate ~ .checkbox__box::after,
+.checkbox.is-indeterminate .checkbox__box::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56%; height: 2.5px;
+  border-radius: 2px;
+  background: var(--checkbox-checked-mark);
+}
+
+/* focus (keyboard) */
+.checkbox__input:focus-visible ~ .checkbox__box { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+/* disabled */
+.checkbox__input:disabled ~ .checkbox__box { opacity: 0.5; }
+.checkbox:has(.checkbox__input:disabled) { cursor: not-allowed; }
+
+.checkbox__label { font-size: var(--font-size-sm, 14px); color: var(--color-text-default); }

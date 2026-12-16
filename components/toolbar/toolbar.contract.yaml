@@ -1,0 +1,56 @@
+name: TableToolbar
+status: stable
+owner: TBD
+since: 0.1.0
+purpose: Actions that apply to a whole table — filtering and bulk selection — sitting above it.
+
+use_when:
+  - A table needs a filter/search and/or a bulk select-all-across-pages action
+do_not_use_when:
+  - Per-row actions (put those in the row)
+  - Page navigation (use Pagination)
+
+anatomy: [filter trigger (icon), filter input (revealed), select-all action(s)]
+# Pairs with Table (below it) and Pagination (in the footer). The per-page
+# select-all lives on the Table header checkbox, not here.
+
+api:
+  props:
+    - onFilter: (value) => void        # fires as the filter text changes
+    - filterPlaceholder: string
+    - filterLabel: string              # accessible name for trigger + input
+    - selectAll: { label, pressed, onToggle }   # optional bulk select action
+  props_forbidden:
+    - style / inline color             # from the tokens below
+
+states_required: [filter collapsed, filter expanded (input focused), select-all pressed/not]
+
+tokens_allowed:
+  - color.background.subtle        # bar
+  - color.background.canvas        # filter hover/open
+  - color.background.surface       # input
+  - color.text.muted / color.text.default
+  - color.border.strong / color.border.focus
+  - color.action.primary.bg        # select-all text + active underline
+  - radius.sm
+  - font.size.sm / font.weight.medium
+
+accessibility:
+  filter_disclosure: trigger is a button with aria-expanded + aria-controls; revealing the input moves focus to it
+  filter_input: type="search" with an accessible name (label or aria-label)
+  select_all: a toggle button with aria-pressed reflecting whether all are selected
+  target: pad the icon trigger to >=24x24 CSS px (WCAG 2.2 2.5.8)
+  icon: the filter SVG is aria-hidden; the button carries the name
+
+content:
+  filter_placeholder: name the thing being filtered ("Filter samples…")
+  select_all_label: name the scope ("Select All Samples (100)") — distinct from the header's per-page select-all
+
+composition:
+  pairs_with: [Table, Pagination]
+  select_all_wiring: selectAll.pressed should reflect the table's all-selected state; onToggle selects/clears all
+
+figma: TBD
+code: components/toolbar/Toolbar.tsx
+stories_required: [filter collapsed, filter expanded, select-all pressed, no select-all]
+last_reviewed: 2026-12-15

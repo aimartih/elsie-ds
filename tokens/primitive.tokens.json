@@ -1,0 +1,110 @@
+{
+  "color": {
+    "$type": "color",
+    "gray": {
+      "0":   { "$value": "#ffffff" },
+      "50":  { "$value": "#f3f4f7" },
+      "100": { "$value": "#e3e6ec" },
+      "200": { "$value": "#d8dde4" },
+      "300": { "$value": "#c9cdd7" },
+      "400": { "$value": "#8a8d95" },
+      "500": { "$value": "#6b7488" },
+      "600": { "$value": "#56607a" },
+      "700": { "$value": "#394051" },
+      "800": { "$value": "#272D3C" },
+      "900": { "$value": "#000000" }
+    },
+    "blue": {
+      "50":  { "$value": "#E7EBF7" },
+      "100": { "$value": "#BAD5EA" },
+      "300": { "$value": "#70B6EB" },
+      "500": { "$value": "#1B75BB" },
+      "600": { "$value": "#145A8F" },
+      "700": { "$value": "#0F436B" }
+    },
+    "red": {
+      "100": { "$value": "#EEC2C0" },
+      "500": { "$value": "#E38F8C" },
+      "600": { "$value": "#C63530" },
+      "700": { "$value": "#9F0300" }
+    },
+    "green": {
+      "100": { "$value": "#BAE3C3" },
+      "500": { "$value": "#19A137" },
+      "600": { "$value": "#083512" }
+    },
+    "yellow": {
+      "100": { "$value": "#FAE1B4" },
+      "500": { "$value": "#EE9D08" },
+      "600": { "$value": "#764E04" }
+    },
+    "violet": {
+      "100": { "$value": "#E3C7EA" },
+      "500": { "$value": "#A146BA" },
+      "600": { "$value": "#5A2768" }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "0":  { "$value": "0px" },
+    "1":  { "$value": "4px" },
+    "2":  { "$value": "8px" },
+    "3":  { "$value": "16px" },
+    "4":  { "$value": "24px" },
+    "5":  { "$value": "32px" },
+    "6":  { "$value": "40px" },
+    "8":  { "$value": "48px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px" },
+    "sm":   { "$value": "4px" },
+    "md":   { "$value": "8px" },
+    "lg":   { "$value": "12px" },
+    "pill": { "$value": "999px" }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["Roboto", "-apple-system", "Inter", "sans-serif"] },
+      "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular":  { "$value": 400 },
+      "medium":   { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold":     { "$value": 700 }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs":   { "$value": "12px" },
+      "sm":   { "$value": "14px" },
+      "md":   { "$value": "16px" },
+      "lg":   { "$value": "24px" },
+      "xl":   { "$value": "40px" },
+      "2xl":  { "$value": "48px" }
+    },
+    "lineHeight": {
+      "$type": "number",
+      "tight":  { "$value": 1.2 },
+      "normal": { "$value": 1.5 }
+    },
+    "letterSpacing": {
+      "$type": "dimension",
+      "normal": { "$value": "0" },
+      "wide":   { "$value": "0.01em" }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast":   { "$value": "120ms" },
+    "normal": { "$value": "240ms" }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "sm": { "$value": { "offsetX": "0", "offsetY": "1px",  "blur": "2px",  "spread": "0", "color": "rgba(16, 24, 40, 0.05)" } },
+    "md": { "$value": { "offsetX": "0", "offsetY": "8px",  "blur": "24px", "spread": "0", "color": "rgba(16, 24, 40, 0.12)" } },
+    "lg": { "$value": { "offsetX": "0", "offsetY": "16px", "blur": "48px", "spread": "0", "color": "rgba(16, 24, 40, 0.18)" } }
+  }
+}

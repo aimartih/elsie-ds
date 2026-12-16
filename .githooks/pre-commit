@@ -1,0 +1,5 @@
+#!/bin/sh
+# Elsie Design System — run the gates before a commit lands, so CI is the
+# backstop rather than the first place a failure shows up.
+# Enable once per clone:  git config core.hooksPath .githooks
+exec npm run verify
