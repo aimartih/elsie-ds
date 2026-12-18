@@ -1,5 +1,10 @@
 # Elsie Design System
 
+**🔗 [Live Storybook](https://aimartih.github.io/elsie-ds/)** — browse the components interactively.
+
+![verify](https://github.com/aimartih/elsie-ds/actions/workflows/verify.yml/badge.svg)
+![deploy](https://github.com/aimartih/elsie-ds/actions/workflows/deploy-storybook.yml/badge.svg)
+
 A token-driven design system: one token source builds both the code
 (CSS custom properties, a typed TS module) and — via Tokens Studio — Figma.
 Every component ships with a contract, and a set of automated gates fails the
