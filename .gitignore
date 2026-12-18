@@ -3,6 +3,5 @@ dist/
 *.log
 .DS_Store
 
-# Tokens Studio export (generated)
-/rosalind.tokens.json
-/elsie.tokens.json
+*storybook.log
+storybook-static

@@ -20,7 +20,7 @@ const out = {
   $metadata: { tokenSetOrder: ['primitive', 'semantic', 'component'] }
 };
 
-const dest = path.join(ROOT, 'elsie.tokens.json');
+const dest = path.join(ROOT, 'dist', 'elsie.tokens.json');
 fs.writeFileSync(dest, JSON.stringify(out, null, 2));
 console.log(`✔ wrote ${dest}`);
 console.log('  In Tokens Studio: turn DTCG format ON, then load this single file.');
