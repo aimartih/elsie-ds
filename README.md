@@ -66,6 +66,18 @@ Any gate that fails exits non-zero and fails the build.
   `main` and every pull request. Make it a *required* status check in branch
   protection so nothing merges red.
 
+## Contributing
+
+`main` is protected. Changes go through a pull request, and the `verify` check must pass before merging.
+
+1. Branch off `main`: `git checkout -b change/short-description`
+2. Edit tokens (`tokens/`), components (`components/`), or contracts (`*.contract.yaml`)
+3. Run `npm run verify` locally. The pre-commit hook runs it too.
+4. Push and open a pull request. CI re-runs `verify` (contrast, token lint, contract validation, build).
+5. Merge once the check is green. The Storybook site redeploys to GitHub Pages automatically.
+
+A change fails the build if a color pair drops below WCAG 2.2 AA contrast, a component uses a raw hex or shadow instead of a token, or a contract is missing required fields.
+
 ## Security / dependency audit
 
 All dependencies here are **build tooling** (Style Dictionary, js-yaml) — they run
