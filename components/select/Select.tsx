@@ -9,7 +9,6 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
-  // ...existing props...
   /** "detailed" shows a description under each option label. */
   variant?: "simple" | "detailed";
   options: SelectOption[];

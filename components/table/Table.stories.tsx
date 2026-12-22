@@ -4,14 +4,18 @@ import { Table, StatusCell, type Column, type QCStatus } from './Table';
 
 type Sample = { id: string; name: string; dcc: string; status: QCStatus };
 
-const data: Sample[] = [
-  { id: '1', name: 'Sample 001', dcc: 'DCC00000001.dcc', status: 'FAIL' },
-  { id: '2', name: 'Sample 002', dcc: 'DCC00000002.dcc', status: 'FAIL' },
-  { id: '3', name: 'Sample 003', dcc: 'DCC00000003.dcc', status: 'FAIL' },
-  { id: '4', name: 'Sample 004', dcc: 'DCC00000004.dcc', status: 'CAUTION' },
-  { id: '5', name: 'Sample 005', dcc: 'DCC00000005.dcc', status: 'PASS' },
-  { id: '6', name: 'Sample 006', dcc: 'DCC00000006.dcc', status: 'PASS' },
+// One page of sample data (15 rows = the default page size).
+const STATUSES: QCStatus[] = [
+  'FAIL', 'FAIL', 'FAIL', 'CAUTION', 'PASS', 'PASS', 'PASS', 'PASS',
+  'CAUTION', 'PASS', 'PASS', 'PASS', 'CAUTION', 'PASS', 'PASS',
 ];
+
+const data: Sample[] = STATUSES.map((status, i) => ({
+  id: String(i + 1),
+  name: `Sample ${String(i + 1).padStart(3, '0')}`,
+  dcc: `DCC${String(i + 1).padStart(8, '0')}.dcc`,
+  status,
+}));
 
 const columns: Column<Sample>[] = [
   { key: 'name', header: 'Sample Name', render: (r) => r.name },
