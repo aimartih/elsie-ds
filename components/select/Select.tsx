@@ -4,9 +4,14 @@ import "./select.css";
 export interface SelectOption {
   value: string;
   label: React.ReactNode;
+  /** One-line helper text. Only shown in the "detailed" variant. */
+  description?: React.ReactNode;
 }
 
 export interface SelectProps {
+  // ...existing props...
+  /** "detailed" shows a description under each option label. */
+  variant?: "simple" | "detailed";
   options: SelectOption[];
   value?: string | null;
   onChange?: (value: string) => void;
@@ -35,6 +40,7 @@ export function Select({
   onChange,
   label,
   placeholder = "Select…",
+  variant = "simple",
   ...rest
 }: SelectProps) {
   const [open, setOpen] = useState(false);
@@ -87,7 +93,7 @@ export function Select({
   };
 
   return (
-    <div className="select" ref={rootRef}>
+    <div className={`select${variant === "detailed" ? " select--detailed" : ""}`} ref={rootRef}>
       {label != null && (
         <span className="select__label" id={labelId}>{label}</span>
       )}
@@ -123,7 +129,14 @@ export function Select({
               onMouseEnter={() => setActive(i)}
               onClick={() => choose(i)}
             >
-              {o.label}
+          {variant === "detailed" && o.description != null ? (
+            <>
+              <span className="select__option-label">{o.label}</span>
+              <span className="select__option-desc">{o.description}</span>
+            </>
+          ) : (
+            o.label
+          )}
             </li>
           ))}
         </ul>

@@ -61,3 +61,18 @@
 .select__option:hover,
 .select__option[data-active="true"] { background: var(--select-option-hover-bg); }
 .select__option[aria-selected="true"] { font-weight: var(--font-weight-medium, 500); }
+
+/* detailed variant: each option is a label + a one-line description */
+.select--detailed .select__menu { min-width: 520px; max-width: calc(100vw - 48px); }
+.select--detailed .select__option {
+  padding-top: var(--select-option-detail-padding-y);
+  padding-bottom: var(--select-option-detail-padding-y);
+}
+.select__option-label { display: block; }
+.select__option-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--font-size-sm, 14px);
+  font-weight: var(--font-weight-regular, 400);
+  color: var(--select-option-detail-text);
+}

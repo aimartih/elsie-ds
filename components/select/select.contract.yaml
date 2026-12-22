@@ -6,20 +6,25 @@ purpose: Choose one value from a short, known list.
 
 use_when:
   - Picking a single option from a defined set (page size, a category, a region)
+  - Detailed variant: each option needs a one-line explanation of what it does
 do_not_use_when:
   - Free text entry (use Input)
   - Many/searchable options (use a combobox/autocomplete)
   - 2-4 visible options where seeing them all helps (use Radio/SegmentedControl)
   - Multi-select (use a checklist)
+variant_rules:
+  - Use "detailed" only when every option has a description; never mix described and undescribed options in one menu
+  - Keep descriptions to one line
 
-anatomy: [label?, trigger (caret + current value), listbox popup, options]
+anatomy: [label?, trigger (caret + current value), listbox popup, options (label + description? in detailed)]
 
 api:
   props:
-    - "options: { value, label }[]"
+    - "options: { value, label, description? }[]"
     - value / onChange
     - label: node                 # visible field label
     - placeholder: string         # shown when nothing is selected ("Select Item")
+    - "variant: 'simple' | 'detailed'  (default simple)"
   props_forbidden:
     - style / inline color        # from select.* tokens
 
@@ -27,14 +32,17 @@ states_required: [closed, open, option hover/active, option selected, trigger fo
 
 tokens_allowed:
   - select.menu-bg
+  - select.menu-shadow
   - select.option-hover-bg
   - select.option-text
   - select.radius
   - select.option-padding-y / select.option-padding-x
+  - select.option-detail-text
+  - select.option-detail-padding-y
   - color.text.default
   - color.border.focus
-  - font.size.md / font.weight.bold / font.weight.regular / font.weight.medium
-  # NOTE: menu elevation (box-shadow) is not yet a token — add an elevation scale.
+  - font.size.md / font.size.sm
+  - font.weight.bold / font.weight.regular / font.weight.medium
 
 accessibility:
   trigger: a button with aria-haspopup="listbox", aria-expanded, aria-controls, and an accessible name (label or aria-label)
@@ -52,5 +60,5 @@ composition:
 
 figma: TBD
 code: components/select/Select.tsx
-stories_required: [closed, open with hover, selected value, with/without label]
-last_reviewed: 2026-12-15
+stories_required: [closed, open with hover, selected value, with/without label, detailed]
+last_reviewed: 2026-12-21
