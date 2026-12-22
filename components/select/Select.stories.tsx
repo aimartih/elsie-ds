@@ -7,7 +7,14 @@ const options: SelectOption[] = [
   { value: '2', label: 'Item 2' },
   { value: '3', label: 'Item 3' },
   { value: '4', label: 'Item 4' },
-  { value: 'na', label: 'North America' },
+  { value: '5', label: 'Item 5' },
+];
+
+const detailedOptions: SelectOption[] = [
+  { value: 'bg',   label: 'Change background color', description: 'Lorem ipsum dolor sit amet consectetur adipiscing elit' },
+  { value: 'fg',   label: 'Change foreground color', description: 'Lorem ipsum dolor sit amet consectetur adipiscing elit' },
+  { value: 'text', label: 'Replace with new text',   description: 'Lorem ipsum dolor sit amet consectetur adipiscing elit' },
+  { value: 'img',  label: 'Replace with image',      description: 'Lorem ipsum dolor sit amet consectetur adipiscing elit' },
 ];
 
 const meta: Meta<typeof Select> = {
@@ -30,6 +37,22 @@ export const Placeholder: Story = {
     const [value, setValue] = useState<string | null>(null);
     return (
       <Select label="Region" placeholder="Select item" options={options} value={value} onChange={setValue} />
+    );
+  },
+};
+
+export const Detailed: Story = {
+  render: () => {
+    const [value, setValue] = useState<string | null>(null);
+    return (
+      <Select
+        variant="detailed"
+        label="Detailed Drop Down"
+        placeholder="Select Item"
+        options={detailedOptions}
+        value={value}
+        onChange={setValue}
+      />
     );
   },
 };

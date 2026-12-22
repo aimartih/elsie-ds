@@ -45,9 +45,9 @@
     "header-text":    { "$type": "color", "$value": "{color.text.muted}" },
     "row-border":     { "$type": "color", "$value": "{color.border.default}" },
     "row-hover-bg":   { "$type": "color", "$value": "{color.background.canvas}" },
-    "cell-padding-y": { "$type": "dimension", "$value": "12px" },
+    "cell-padding-y": { "$type": "dimension", "$value": "{space.2}" },
     "cell-padding-x": { "$type": "dimension", "$value": "{space.4}" },
-    "header-padding-y": { "$type": "dimension", "$value": "6px" },
+    "header-padding-y": { "$type": "dimension", "$value": "{space.2}" },
     "header-padding-x": { "$type": "dimension", "$value": "{space.4}" }
   },
   "pagination": {
@@ -66,6 +66,8 @@
     "option-text":      { "$type": "color", "$value": "{color.text.default}" },
     "radius":           { "$type": "dimension", "$value": "{radius.sm}" },
     "option-padding-y": { "$type": "dimension", "$value": "{space.3}" },
-    "option-padding-x": { "$type": "dimension", "$value": "{space.4}" }
+    "option-padding-x": { "$type": "dimension", "$value": "{space.4}" },
+    "option-detail-padding-y": { "$type": "dimension", "$value": "{space.4}" },
+    "option-detail-text":      { "$value": "{color.text.muted}", "$type": "color" }
   }
 }
