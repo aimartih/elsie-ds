@@ -48,7 +48,8 @@
     "cell-padding-y": { "$type": "dimension", "$value": "{space.2}" },
     "cell-padding-x": { "$type": "dimension", "$value": "{space.4}" },
     "header-padding-y": { "$type": "dimension", "$value": "{space.2}" },
-    "header-padding-x": { "$type": "dimension", "$value": "{space.4}" }
+    "header-padding-x": { "$type": "dimension", "$value": "{space.4}" },
+    "status-inset":     { "$type": "dimension", "$value": "2px" }
   },
   "pagination": {
     "bar-bg":            { "$type": "color", "$value": "{color.background.subtle}" },
@@ -69,5 +70,21 @@
     "option-padding-x": { "$type": "dimension", "$value": "{space.4}" },
     "option-detail-padding-y": { "$type": "dimension", "$value": "{space.4}" },
     "option-detail-text":      { "$value": "{color.text.muted}", "$type": "color" }
+  },
+  "tooltip": {
+    "surface":      { "$type": "color", "$value": "{color.gray.700}" },
+    "text":         { "$type": "color", "$value": "{color.text.inverse}" },
+    "divider":      { "$type": "color", "$value": "{color.gray.400}" },
+    "radius":       { "$type": "dimension", "$value": "{radius.md}" },
+    "padding-y":    { "$type": "dimension", "$value": "{space.4}" },
+    "padding-x":    { "$type": "dimension", "$value": "{space.4}" },
+    "gap":          { "$type": "dimension", "$value": "{space.3}" },
+    "row-gap":      { "$type": "dimension", "$value": "{space.1}" },
+    "font-size":    { "$type": "dimension", "$value": "{font.size.sm}" },
+    "arrow-size":   { "$type": "dimension", "$value": "{space.2}" },
+    "label-padding-y":  { "$type": "dimension", "$value": "{space.3}" },
+    "label-font-size":  { "$type": "dimension", "$value": "{font.size.xs}" },
+    "swatch-size":  { "$type": "dimension", "$value": "16px" },
+    "max-width":    { "$type": "dimension", "$value": "320px" }
   }
 }

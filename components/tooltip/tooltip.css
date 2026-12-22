@@ -1,0 +1,89 @@
+/* Tooltip — a dark overlay panel with an arrow. Token-driven; requires
+   dist/variables.css. Composes four ways: body text alone, a title + body, a
+   title + field/value rows, and a title + rows + a color legend. Field values
+   and legend values share one column so they line up. */
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: var(--tooltip-max-width);
+  padding: var(--tooltip-padding-y) var(--tooltip-padding-x);
+  background: var(--tooltip-surface);
+  color: var(--tooltip-text);
+  border-radius: var(--tooltip-radius);
+  font-family: var(--font-family-sans);
+  font-size: var(--tooltip-font-size);
+  line-height: var(--font-lineHeight-normal, 1.5);
+  text-align: left;
+}
+
+/* arrow — placement names where the tooltip sits, so --top points down */
+.tooltip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: var(--tooltip-arrow-size) solid transparent;
+}
+.tooltip--top::after {
+  top: 100%;
+  border-top-color: var(--tooltip-surface);
+  border-bottom-width: 0;
+}
+.tooltip--bottom::after {
+  bottom: 100%;
+  border-bottom-color: var(--tooltip-surface);
+  border-top-width: 0;
+}
+
+/* label — one short string, centred and tighter. The simplest form, and the
+   default: adding a title, fields or a legend turns it into a panel. */
+.tooltip--label {
+  padding-top: var(--tooltip-label-padding-y);
+  padding-bottom: var(--tooltip-label-padding-y);
+  font-size: var(--tooltip-label-font-size);
+  text-align: center;
+}
+
+/* title — gets a rule under it only when content follows */
+.tooltip__title {
+  display: flex;
+  align-items: center;
+  gap: var(--tooltip-gap);
+  font-weight: var(--font-weight-bold, 700);
+}
+.tooltip__title:not(:last-child) {
+  padding-bottom: var(--tooltip-row-gap);
+  margin-bottom: var(--tooltip-gap);
+  border-bottom: 1px solid var(--tooltip-divider);
+}
+
+.tooltip__body { margin: 0; }
+.tooltip__body + .tooltip__rows { margin-top: var(--tooltip-gap); }
+
+/* one grid for both field rows and legend rows, so their values share col 3 */
+.tooltip__rows {
+  display: grid;
+  grid-template-columns: var(--tooltip-swatch-size) auto auto;
+  column-gap: var(--tooltip-gap);
+  row-gap: var(--tooltip-row-gap);
+  align-items: center;
+  margin: 0;
+}
+.tooltip__label { grid-column: 1 / 3; margin: 0; font-weight: var(--font-weight-regular, 400); }
+.tooltip__value { grid-column: 3; margin: 0; font-weight: var(--font-weight-bold, 700); }
+.tooltip__legend-label { grid-column: 2; }
+.tooltip__legend-value { grid-column: 3; font-weight: var(--font-weight-bold, 700); }
+.tooltip__sep { grid-column: 1 / -1; height: var(--tooltip-row-gap); }
+
+/* swatch — colour comes from the consumer as a token reference */
+.tooltip__swatch {
+  grid-column: 1;
+  box-sizing: border-box;
+  width: var(--tooltip-swatch-size);
+  height: var(--tooltip-swatch-size);
+  flex: 0 0 auto;
+  background: var(--tooltip-swatch-color, currentColor);
+}
+.tooltip__swatch--dot { border-radius: var(--radius-pill, 999px); }

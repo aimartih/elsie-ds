@@ -63,7 +63,9 @@ const PAIRS = [
   ['color.text.muted',   'color.background.subtle', 4.5, 'Pagination item on bar'],
   ['color.text.default', 'color.background.subtle', 4.5, 'Pagination active on bar'],
   ['color.border.strong', 'color.background.surface', 3.0, 'Strong/input border (UI)'],
-  ['color.border.focus',   'color.background.surface', 3.0, 'Focus ring (UI)']
+  ['color.border.focus',   'color.background.surface', 3.0, 'Focus ring (UI)'],
+  ['tooltip.text',    'tooltip.surface', 4.5, 'Tooltip text'],
+  ['tooltip.divider', 'tooltip.surface', 3.0, 'Tooltip rule (UI)']
 ];
 
 let failed = 0;

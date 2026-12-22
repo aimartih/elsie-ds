@@ -20,7 +20,12 @@ const data: Sample[] = STATUSES.map((status, i) => ({
 const columns: Column<Sample>[] = [
   { key: 'name', header: 'Sample Name', render: (r) => r.name },
   { key: 'dcc', header: 'DCC File', render: (r) => r.dcc },
-  { key: 'status', header: 'QC Status', render: (r) => <StatusCell status={r.status} /> },
+  {
+    key: 'status',
+    header: 'QC Status',
+    cellClassName: 'table__col--status',
+    render: (r) => <StatusCell status={r.status} />,
+  },
 ];
 
 const meta: Meta<typeof Table<Sample>> = {
