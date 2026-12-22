@@ -47,7 +47,9 @@ const cbCell = (variant, checked, disabled, indet) =>
 const cbRows = [['default', 'Default'], ['danger', 'Danger']].map(([v, lab]) =>
   `<div class="brow"><span class="vlabel">${lab}</span>${cbCell(v, false, false)}${cbCell(v, true, false)}${cbCell(v, false, true)}${cbCell(v, true, true)}</div>`
 ).join('\n      ');
-const tData = [['Sample 001', 'DCC00000001.dcc', 'FAIL', true], ['Sample 002', 'DCC00000002.dcc', 'FAIL', true], ['Sample 003', 'DCC00000003.dcc', 'FAIL', true], ['Sample 004', 'DCC00000004.dcc', 'CAUTION', false], ['Sample 005', 'DCC00000005.dcc', 'PASS', false], ['Sample 006', 'DCC00000006.dcc', 'PASS', false]];
+// One page of sample data (15 rows = the default page size); first three selected.
+const tStatuses = ['FAIL', 'FAIL', 'FAIL', 'CAUTION', 'PASS', 'PASS', 'PASS', 'PASS', 'CAUTION', 'PASS', 'PASS', 'PASS', 'CAUTION', 'PASS', 'PASS'];
+const tData = tStatuses.map((s, i) => [`Sample ${String(i + 1).padStart(3, '0')}`, `DCC${String(i + 1).padStart(8, '0')}.dcc`, s, i < 3]);
 const tRows = tData.map(([n, f, s, sel]) =>
   `<tr><td class="table__col--select">${cbCell('danger', sel, false)}</td><td>${n}</td><td>${f}</td><td class="table__col--status"><span class="table__status table__status--${s.toLowerCase()}">${s}</span></td></tr>`
 ).join('\n          ');
@@ -56,6 +58,9 @@ const tRows = tData.map(([n, f, s, sel]) =>
 const paginationCss = fs.readFileSync(path.join(ROOT, 'components', 'pagination', 'pagination.css'), 'utf8');
 const toolbarCss = fs.readFileSync(path.join(ROOT, 'components', 'toolbar', 'toolbar.css'), 'utf8');
 const selectCss = fs.readFileSync(path.join(ROOT, 'components', 'select', 'select.css'), 'utf8');
+const detailedOptions = [
+  'Change background color', 'Change foreground color', 'Replace with new text', 'Replace with image',
+].map(label => `<li role="option" class="select__option"><span class="select__option-label">${label}</span><span class="select__option-desc">Lorem ipsum dolor sit amet consectetur adipiscing elit</span></li>`).join('\n          ');
 const pageItem = (label, active, aria) => `<button class="pagination__item"${active ? ' aria-current="page"' : ''}${aria ? ` aria-label="${aria}"` : ''}>${label}</button>`;
 const jumpIcon = '<svg viewBox="0 0 11 10" fill="currentColor" aria-hidden="true"><path d="M5 1.175L8.71159 5L5 8.825L6.14825 10L11 5L6.14825 0L5 1.175Z"/><path d="M0 1.175L3.71159 5L0 8.825L1.14825 10L6 5L1.14825 0L0 1.175Z"/></svg>';
 const jumpItem = (dir, aria) => `<button class="pagination__item pagination__jump pagination__jump--${dir}" data-jump="${dir}" aria-label="${aria}">${jumpIcon}</button>`;
@@ -276,7 +281,7 @@ ${rootVars}
         </tbody>
       </table>
     </div>
-    <p class="note">The header checkbox is Select All: it starts indeterminate (3 of 6 selected); click it to select every row on the page, click again to clear.</p>
+    <p class="note">The header checkbox is Select All: it starts indeterminate (3 of ${tData.length} selected); click it to select every row on the page, click again to clear.</p>
   </section>
 
   <section>
@@ -321,7 +326,19 @@ ${rootVars}
           <li role="option" class="select__option" aria-selected="true">Item 2</li>
           <li role="option" class="select__option">Item 3</li>
           <li role="option" class="select__option">Item 4</li>
-          <li role="option" class="select__option">North America</li>
+          <li role="option" class="select__option">Item 5</li>
+        </ul>
+      </div>
+    </div>
+    <div class="select select--detailed" style="margin-left:64px;vertical-align:top">
+      <span class="select__label" id="dsel-lbl">Detailed Drop Down</span>
+      <div class="select__control">
+        <button type="button" class="select__trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="dsel-menu" aria-labelledby="dsel-lbl">
+          <svg class="select__caret" viewBox="0 0 60 60" fill="currentColor" aria-hidden="true"><polygon points="3.6,16.7 56.5,16.7 30,46.7"/></svg>
+          <span class="select__value">Select Item</span>
+        </button>
+        <ul class="select__menu" role="listbox" id="dsel-menu" hidden aria-labelledby="dsel-lbl">
+          ${detailedOptions}
         </ul>
       </div>
     </div>
@@ -388,7 +405,7 @@ ${rootVars}
     function close(){menu.hidden=true;trig.setAttribute('aria-expanded','false');}
     function open(){menu.hidden=false;trig.setAttribute('aria-expanded','true');}
     trig.addEventListener('click',function(){menu.hidden?open():close();});
-    opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.setAttribute('aria-selected','false');});o.setAttribute('aria-selected','true');val.textContent=o.textContent;close();});});
+    opts.forEach(function(o){o.addEventListener('click',function(){opts.forEach(function(x){x.setAttribute('aria-selected','false');});o.setAttribute('aria-selected','true');var lb=o.querySelector('.select__option-label');val.textContent=(lb||o).textContent;close();});});
     trig.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}else if((e.key==='ArrowDown'||e.key==='Enter'||e.key===' ')&&menu.hidden){e.preventDefault();open();}});
     document.addEventListener('mousedown',function(e){if(!sel.contains(e.target))close();});
   });
