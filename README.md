@@ -1,5 +1,10 @@
 # Elsie Design System
 
+**🔗 [Live Storybook](https://aimartih.github.io/elsie-ds/)** — browse the components interactively.
+
+![verify](https://github.com/aimartih/elsie-ds/actions/workflows/verify.yml/badge.svg)
+![deploy](https://github.com/aimartih/elsie-ds/actions/workflows/deploy-storybook.yml/badge.svg)
+
 A token-driven design system: one token source builds both the code
 (CSS custom properties, a typed TS module) and — via Tokens Studio — Figma.
 Every component ships with a contract, and a set of automated gates fails the
@@ -60,6 +65,18 @@ Any gate that fails exits non-zero and fails the build.
 - **In CI** — `.github/workflows/verify.yml` runs `verify` on every push to
   `main` and every pull request. Make it a *required* status check in branch
   protection so nothing merges red.
+
+## Contributing
+
+`main` is protected. Changes go through a pull request, and the `verify` check must pass before merging.
+
+1. Branch off `main`: `git checkout -b change/short-description`
+2. Edit tokens (`tokens/`), components (`components/`), or contracts (`*.contract.yaml`)
+3. Run `npm run verify` locally. The pre-commit hook runs it too.
+4. Push and open a pull request. CI re-runs `verify` (contrast, token lint, contract validation, build).
+5. Merge once the check is green. The Storybook site redeploys to GitHub Pages automatically.
+
+A change fails the build if a color pair drops below WCAG 2.2 AA contrast, a component uses a raw hex or shadow instead of a token, or a contract is missing required fields.
 
 ## Security / dependency audit
 
