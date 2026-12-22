@@ -16,6 +16,9 @@
   opacity: 0; margin: 0;
 }
 .checkbox__box {
+  /* The 2px border is inside the token size: without this the box renders
+     24px on any page that doesn't set a box-sizing reset (e.g. Storybook). */
+  box-sizing: border-box;
   width: var(--checkbox-size, 20px);
   height: var(--checkbox-size, 20px);
   flex: 0 0 auto;

@@ -58,6 +58,16 @@ const tRows = tData.map(([n, f, s, sel]) =>
 const paginationCss = fs.readFileSync(path.join(ROOT, 'components', 'pagination', 'pagination.css'), 'utf8');
 const toolbarCss = fs.readFileSync(path.join(ROOT, 'components', 'toolbar', 'toolbar.css'), 'utf8');
 const selectCss = fs.readFileSync(path.join(ROOT, 'components', 'select', 'select.css'), 'utf8');
+const tooltipCss = fs.readFileSync(path.join(ROOT, 'components', 'tooltip', 'tooltip.css'), 'utf8');
+const tipBlurb = 'Shows the frequency and total count for each sample in the selected time window \u2014 the last 90, 60 or 30 days, or all available data.';
+const swatch = (tok, dot) => `<span class="tooltip__swatch${dot ? ' tooltip__swatch--dot' : ''}" style="--tooltip-swatch-color:var(--color-${tok})" aria-hidden="true"></span>`;
+const tipRows = (fields, legend = []) => `<dl class="tooltip__rows">${
+  fields.map(([l, v]) => `<dt class="tooltip__label">${l}</dt><dd class="tooltip__value">${v}</dd>`).join('')
+}${fields.length && legend.length ? '<span class="tooltip__sep"></span>' : ''}${
+  legend.map(([c, l, v]) => `${swatch(c)}<dt class="tooltip__legend-label">${l}</dt><dd class="tooltip__legend-value">${v}</dd>`).join('')
+}</dl>`;
+const tip = (inner, mod = '') => `<div class="tooltip tooltip--top${mod}" role="tooltip">${inner}</div>`;
+const tipTitle = (t, tok) => `<div class="tooltip__title">${tok ? swatch(tok, true) : ''}${t}</div>`;
 const detailedOptions = [
   'Change background color', 'Change foreground color', 'Replace with new text', 'Replace with image',
 ].map(label => `<li role="option" class="select__option"><span class="select__option-label">${label}</span><span class="select__option-desc">Lorem ipsum dolor sit amet consectetur adipiscing elit</span></li>`).join('\n          ');
@@ -194,8 +204,7 @@ ${rootVars}
   .input:focus{outline:2px solid var(--color-border-focus);outline-offset:1px}
   .alerts{display:flex;flex-direction:column;gap:8px}
   .alert{padding:10px 12px;border-radius:0;font-size:13.5px;text-align:center}
-  .tooltip{position:relative;display:inline-block;background:var(--color-gray-700);color:var(--color-text-inverse,#fff);font-size:12px;padding:20px 25px;border-radius:6px}
-  .tooltip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--color-gray-700)}
+  ${tooltipCss}
   table.tbl{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
   table.tbl th{background:var(--color-background-subtle,#eef0f4);text-align:left;padding:8px 12px;font-size:12px;color:var(--muted)}
   table.tbl td{padding:8px 12px;border-top:1px solid var(--line)}
@@ -345,6 +354,22 @@ ${rootVars}
   </section>
 
   <section>
+    <h2>Tooltip \u2014 component</h2>
+    <p class="desc">A dark overlay panel with an arrow, composing five ways: a short centred label (the default), body text alone, a title and body, a title with field/value rows, and a title with a colour legend. Field values and legend values share one column so they line up. Sample content only \u2014 the shapes are what the component guarantees.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;padding-bottom:16px">
+      ${tip('<p class="tooltip__body">Sequence coverage: 98.2%</p>', ' tooltip--label')}
+      ${tip(`<p class="tooltip__body">${tipBlurb}</p>`)}
+      ${tip(`${tipTitle('Sequence Coverage')}<p class="tooltip__body">${tipBlurb}</p>`)}
+      ${tip(`${tipTitle('Percent Sequence')}${tipRows([['% Seq 90d', '73.884'], ['% Seq 60d', '75.495'], ['% Seq 30d', '41.462'], ['% Seq All', '26.065%']])}`)}
+      ${tip(`${tipTitle('Collection Site', 'yellow-500')}${tipRows(
+        [['Sample Location', 'Treatment plant'], ['Jurisdiction', 'Statewide'], ['County', 'Example County'], ['Population Served', '2,200,000'], ['First Sampling Date', '2022-08-07']],
+        [['yellow-500', 'Lineage A', '90%'], ['blue-500', 'Lineage B', '9%'], ['violet-500', 'Lineage C', '1%']]
+      )}`)}
+    </div>
+    <p class="note">Swatch colours are passed in as token references, never raw hex. The arrow side follows the placement modifier \u2014 <code>tooltip--top</code> sits above its target and points down.</p>
+  </section>
+
+  <section>
     <h2>Components</h2>
     <p class="desc">Live previews, styled only with the tokens above. Change a token → every component updates.</p>
     <div class="previews">
@@ -355,9 +380,6 @@ ${rootVars}
       </div>
       <div class="pv"><h4>Input</h4>
         <div class="field"><label>Sample name</label><input class="input" value="RNA-seq run 42"></div>
-      </div>
-      <div class="pv"><h4>Tooltip</h4>
-        <span class="tooltip">Sequence coverage: 98.2%</span>
       </div>
     </div>
     <h3 style="margin-top:24px">Feedback</h3>

@@ -33,6 +33,9 @@ api:
 
 states_required: [row default, row hover, row selected (via checkbox), empty]
 
+pairing_rules:
+  - A column rendering <StatusCell> must set cellClassName "table__col--status" so the band fills the cell
+
 tokens_allowed:
   - table.header-bg
   - table.header-text
@@ -40,6 +43,7 @@ tokens_allowed:
   - table.row-hover-bg
   - table.cell-padding-y
   - table.cell-padding-x
+  - table.status-inset
   - color.feedback.error-*      # status: fail
   - color.text.default          # status: pass / body text
   - font.size.sm

@@ -7,6 +7,9 @@
   border-collapse: collapse;
   font-family: var(--font-family-sans);
   font-size: var(--font-size-sm, 14px);
+  /* Set here, not inherited: a host page without a line-height reset would
+     otherwise give shorter rows than the system specifies. */
+  line-height: var(--font-lineHeight-normal, 1.5);
   color: var(--color-text-default);
 }
 
@@ -40,15 +43,26 @@
 
 /* narrow, non-wrapping selection column */
 .table__col--select { width: 1px; white-space: nowrap; }
+/* the cell holds only the checkbox: block-level, so no inline descender gap
+   is added under it and the row keeps its token height */
+.table td.table__col--select .checkbox { display: flex; }
 
 /* numeric columns */
 .table__col--num { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* status cell: the block fills the cell, so FAIL reads as a band across the column */
 .table td.table__col--status { padding: 0; }
+/* Safety net: a cell holding a status band loses its padding even if the
+   consumer forgot table__col--status — otherwise the band sits inside the
+   cell's padding and the row grows by twice cell-padding-y. */
+.table tbody td:has(> .table__status) { padding: 0; }
 .table__status {
   display: block;
-  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  /* Inset top and bottom so consecutive tinted rows read as separate bands
+     instead of one block. The row keeps its full token height: the inset is
+     taken out of the band's own padding and given back as margin. */
+  margin: var(--table-status-inset) 0;
+  padding: calc(var(--table-cell-padding-y) - var(--table-status-inset)) var(--table-cell-padding-x);
   font-weight: var(--font-weight-medium, 500);
 }
 .table__status--fail { background: var(--color-feedback-error-bg); color: var(--color-feedback-error-fg); }

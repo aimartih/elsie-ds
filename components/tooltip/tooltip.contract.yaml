@@ -1,0 +1,76 @@
+name: Tooltip
+status: stable
+owner: TBD
+since: 0.2.0
+purpose: Explain or detail something on hover or focus, in a small overlay panel.
+
+use_when:
+  - Explaining what a column, control or abbreviation means
+  - Showing a few read-only details about the thing under the pointer (a point on a chart, a row, a map marker)
+  - Breaking a value down by category, with a colour key that matches the chart
+do_not_use_when:
+  - The content is essential to the task (put it on the page)
+  - The user needs to select, copy or interact with the content (use a Popover)
+  - The message is a validation error (use inline field text)
+  - It would hold more than about eight rows (use a panel or drawer)
+
+variants:
+  - label — one short centred string (default)
+  - body — a left-aligned paragraph
+  - title + body
+  - title + field/value rows
+  - title with swatch + rows + colour legend
+
+anatomy: [arrow, title?, swatch?, rule, body?, field rows?, legend rows?]
+
+api:
+  props:
+    - "title: node"
+    - "titleSwatch: string   # a token reference, e.g. var(--color-violet-500)"
+    - "children: node        # label or body copy"
+    - "variant: 'label' | 'body'   # default label; structure overrides it"
+    - "fields: { label, value }[]"
+    - "legend: { color, label, value? }[]"
+    - "placement: 'top' | 'bottom'   # where the tooltip sits; default top"
+  props_forbidden:
+    - style / inline color        # except the swatch custom property, which must be a token reference
+    - raw hex for swatch colors
+
+states_required: [label, body only, title + body, title + fields, title + fields + legend, placement top, placement bottom]
+
+tokens_allowed:
+  - tooltip.surface
+  - tooltip.text
+  - tooltip.divider
+  - tooltip.radius
+  - tooltip.padding-y / tooltip.padding-x
+  - tooltip.gap / tooltip.row-gap
+  - tooltip.font-size
+  - tooltip.label-padding-y / tooltip.label-font-size
+  - tooltip.max-width
+  - tooltip.arrow-size
+  - tooltip.swatch-size
+  - radius.pill
+  - font.weight.bold / font.weight.regular
+  - font.lineHeight.normal
+
+accessibility:
+  role: the panel carries role="tooltip" and an id
+  trigger: the element it describes points at that id with aria-describedby
+  keyboard: shows on focus as well as hover; Escape dismisses it
+  persistence: stays open while the pointer moves onto it (WCAG 2.2 1.4.13 content on hover or focus)
+  swatches: decorative — aria-hidden, with the meaning carried by the adjacent label
+  contrast: tooltip.text on tooltip.surface is gated at 4.5:1
+
+content:
+  title: name the thing, not the action
+  body: one or two short sentences
+  labels: short and parallel; values carry the emphasis
+
+composition:
+  pairs_with: [Table headers, charts, map markers, abbreviations]
+
+figma: TBD
+code: components/tooltip/Tooltip.tsx
+stories_required: [label, body only, title and body, title and fields, title with swatch and legend]
+last_reviewed: 2026-12-22
